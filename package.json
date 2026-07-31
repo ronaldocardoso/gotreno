@@ -14,11 +14,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm -r --if-present lint && pnpm format:check",
-    "start": "pnpm --filter @gotreno/api start",
+    "start": "node apps/api/dist/server.js",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck"
   },
   "devDependencies": {
+    "pnpm": "11.17.0",
     "prettier": "^3.9.6",
     "typescript": "^5.9.3"
   }
