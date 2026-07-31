@@ -8,7 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm -r --if-present build",
+    "build": "pnpm build:api",
+    "build:all": "pnpm -r --if-present build",
     "build:api": "pnpm --filter @gotreno/contracts build && pnpm --filter @gotreno/api build",
     "dev": "pnpm --parallel --filter @gotreno/api --filter @gotreno/mobile dev",
     "format": "prettier --write .",

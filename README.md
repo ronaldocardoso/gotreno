@@ -56,7 +56,7 @@ Com o Expo aberto, pressione `i` para iOS ou `a` para Android. O health check es
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm build
+pnpm build:all
 ```
 
 ## Deploy da API na Hostinger
