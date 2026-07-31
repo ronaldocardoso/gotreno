@@ -1,0 +1,4 @@
+GOTRENO_BUILD_SPEC.md
+**/dist/
+**/.expo/
+pnpm-lock.yaml

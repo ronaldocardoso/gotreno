@@ -1,0 +1,17 @@
+{
+  "extends": [
+    "expo/tsconfig.base",
+    "../../packages/typescript-config/react-native.json"
+  ],
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true
+  },
+  "include": [
+    "app/**/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
+  ],
+  "exclude": ["dist", "node_modules", "test"]
+}
