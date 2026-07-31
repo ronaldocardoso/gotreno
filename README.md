@@ -83,6 +83,12 @@ LOG_LEVEL=info
 
 A API usa `PORT=3000` por padrão e respeita a variável `PORT` quando a plataforma a fornecer. Depois do deploy, associe `api.gotreno.app` e valide `https://api.gotreno.app/v1/health`.
 
+### MCP da Hostinger no Codex
+
+O arquivo `.codex/config.toml` habilita, somente neste projeto, os MCPs oficiais de hosting, domínios, DNS, billing e Reach. Reinicie o Codex após clonar ou alterar a configuração. No primeiro uso autenticado, conclua o login OAuth da Hostinger aberto no navegador.
+
+Não salve `HOSTINGER_API_TOKEN` no repositório. Se preferir autenticação por token em vez de OAuth, forneça a variável apenas no ambiente local do Codex.
+
 ## Estrutura
 
 ```text

@@ -1,0 +1,32 @@
+# MCPs oficiais da Hostinger, restritos ao projeto GoTreno.
+# A autenticação acontece via OAuth no primeiro uso e não exige token no Git.
+
+[mcp_servers.hostinger-hosting]
+command = "npx"
+args = ["--yes", "--package=hostinger-api-mcp@latest", "hostinger-hosting-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.hostinger-domains]
+command = "npx"
+args = ["--yes", "--package=hostinger-api-mcp@latest", "hostinger-domains-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.hostinger-dns]
+command = "npx"
+args = ["--yes", "--package=hostinger-api-mcp@latest", "hostinger-dns-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.hostinger-billing]
+command = "npx"
+args = ["--yes", "--package=hostinger-api-mcp@latest", "hostinger-billing-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.hostinger-reach]
+command = "npx"
+args = ["--yes", "--package=hostinger-api-mcp@latest", "hostinger-reach-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 60
