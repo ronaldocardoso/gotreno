@@ -16,6 +16,10 @@
     },
     "android": {
       "package": "com.ronaldocardoso.gotreno"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
     }
   }
 }

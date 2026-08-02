@@ -6,6 +6,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "build": "expo export --platform ios --platform android --output-dir dist",
+    "build:web": "expo export --platform web --output-dir ../api/dist/public",
     "dev": "expo start",
     "lint": "eslint app src --max-warnings=0",
     "start": "expo start",
@@ -14,9 +15,13 @@
   },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.8",
+    "@expo/vector-icons": "^15.1.1",
     "@gotreno/contracts": "workspace:*",
     "expo": "^57.0.9",
+    "expo-blur": "~57.0.2",
     "expo-constants": "~57.0.8",
+    "expo-haptics": "~57.0.1",
+    "expo-linear-gradient": "~57.0.1",
     "expo-linking": "~57.0.4",
     "expo-router": "^57.0.9",
     "expo-status-bar": "^57.0.1",

@@ -59,16 +59,15 @@ pnpm test
 pnpm build:all
 ```
 
-## Deploy da API na Hostinger
+## Deploy da aplicação web e API na Hostinger
 
 Conecte o repositório pela raiz do monorepo e use:
 
 ```text
 Node.js: 22
 Package manager: pnpm
-Build: pnpm build:api
+Build: pnpm build
 Start: pnpm start
-Output directory: apps/api/dist
 Entry file: apps/api/dist/server.js
 ```
 
@@ -81,7 +80,9 @@ HOST=0.0.0.0
 LOG_LEVEL=info
 ```
 
-A API usa `PORT=3000` por padrão e respeita a variável `PORT` quando a plataforma a fornecer. Depois do deploy, associe `api.gotreno.app` e valide `https://api.gotreno.app/v1/health`.
+O build gera a API em `apps/api/dist` e a aplicação Expo web em `apps/api/dist/public`, mantendo tudo dentro do diretório publicado pela Hostinger. O Fastify serve a interface em `/` e preserva os endpoints em `/v1`.
+
+A API usa `PORT=3000` por padrão e respeita a variável `PORT` quando a plataforma a fornecer. Depois do deploy, valide a Home no domínio da aplicação e o health check em `/v1/health`. Futuramente, `gotreno.app` pode apontar para a aplicação e `api.gotreno.app` para a API.
 
 ### MCP da Hostinger no Codex
 
