@@ -8,9 +8,11 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm build:api",
+    "build": "pnpm build:hostinger",
     "build:all": "pnpm -r --if-present build",
     "build:api": "pnpm --filter @gotreno/contracts build && pnpm --filter @gotreno/api build",
+    "build:hostinger": "pnpm build:api && pnpm build:web",
+    "build:web": "pnpm --filter @gotreno/mobile build:web",
     "dev": "pnpm --parallel --filter @gotreno/api --filter @gotreno/mobile dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
