@@ -42,6 +42,13 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
       wildcard: true,
     });
 
+    app.register(fastifyStatic, {
+      root: webRoot,
+      prefix: "/public/",
+      wildcard: true,
+      decorateReply: false,
+    });
+
     app.setNotFoundHandler((request, reply) => {
       const isApiPath =
         request.url === "/v1" ||
