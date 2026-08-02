@@ -16,6 +16,11 @@ beforeAll(async () => {
     '<!doctype html><html lang="it"><body>Test web entry</body></html>',
     "utf8",
   );
+  await writeFile(
+    join(webFixtureRoot, "bundle.js"),
+    "window.GoTreno = true;",
+    "utf8",
+  );
 });
 
 afterAll(async () => {
@@ -63,6 +68,20 @@ describe("web app", () => {
       error: "Not Found",
       statusCode: 404,
     });
+  });
+
+  it("serves Expo assets from the Hostinger public prefix", async () => {
+    const app = buildApp({ logger: false, webRoot: webFixtureRoot });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/public/bundle.js",
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.headers["content-type"]).toContain("javascript");
+    expect(response.body).toContain("window.GoTreno = true");
   });
 
   it("does not treat the API namespace root as a web route", async () => {
