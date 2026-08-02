@@ -6,7 +6,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "build": "expo export --platform ios --platform android --output-dir dist",
-    "build:web": "expo export --platform web --output-dir ../api/dist/public",
+    "build:web": "expo export --platform web --output-dir ../../public",
     "dev": "expo start",
     "lint": "eslint app src --max-warnings=0",
     "start": "expo start",

@@ -74,4 +74,21 @@ describe("web app", () => {
     expect(response.statusCode).toBe(404);
     expect(response.headers["content-type"]).toContain("application/json");
   });
+
+  it("reports when the production web build is unavailable", async () => {
+    const app = buildApp({
+      logger: false,
+      webRoot: join(webFixtureRoot, "missing"),
+    });
+    apps.push(app);
+
+    const response = await app.inject({ method: "GET", url: "/" });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toEqual({
+      error: "Service Unavailable",
+      message: "GoTreno web build unavailable",
+      statusCode: 503,
+    });
+  });
 });

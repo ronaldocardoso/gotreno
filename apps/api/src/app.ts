@@ -11,10 +11,18 @@ export interface BuildAppOptions {
   webRoot?: false | string;
 }
 
-const defaultWebRoot = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "public",
-);
+const defaultWebRootCandidates = [
+  resolve(process.cwd(), "public"),
+  resolve(process.cwd(), "apps/api/dist/public"),
+  resolve(process.cwd(), "dist/public"),
+  resolve(dirname(fileURLToPath(import.meta.url)), "public"),
+];
+
+function findWebRoot(): string | undefined {
+  return defaultWebRootCandidates.find((candidate) =>
+    existsSync(resolve(candidate, "index.html")),
+  );
+}
 
 export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
   const app = Fastify({
@@ -23,9 +31,12 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
 
   app.register(registerHealthRoute, { prefix: "/v1" });
 
-  const webRoot = options.webRoot ?? defaultWebRoot;
+  const webRoot = options.webRoot ?? findWebRoot();
 
-  if (webRoot !== false && existsSync(resolve(webRoot, "index.html"))) {
+  if (
+    typeof webRoot === "string" &&
+    existsSync(resolve(webRoot, "index.html"))
+  ) {
     app.register(fastifyStatic, {
       root: webRoot,
       wildcard: true,
@@ -47,6 +58,14 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
         statusCode: 404,
       });
     });
+  } else if (webRoot !== false) {
+    app.get("/", (_request, reply) =>
+      reply.status(503).send({
+        error: "Service Unavailable",
+        message: "GoTreno web build unavailable",
+        statusCode: 503,
+      }),
+    );
   }
 
   return app;
